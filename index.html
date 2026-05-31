@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Relativistic travel calculator comparing Earth time and ship time using time dilation.">
+  <title>Relativistic Time Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="eyebrow">Special Relativity</p>
+      <h1>Time Dilation Travel Calculator</h1>
+      <p class="subtitle">
+        Enter ship speed as a percentage of the speed of light and the years experienced on the ship.
+        The calculator shows how much more time passes on Earth.
+      </p>
+    </div>
+  </header>
+
+  <main id="main-content" class="layout" tabindex="-1">
+    <section class="card calculator-panel" aria-labelledby="calculator-title">
+      <h2 id="calculator-title">Calculate Elapsed Time</h2>
+
+      <form id="relativity-form" novalidate>
+        <div class="field-group">
+          <label for="speed">Speed (% of light speed, c)</label>
+          <input
+            id="speed"
+            name="speed"
+            type="number"
+            inputmode="decimal"
+            min="0"
+            max="99.999999"
+            step="0.000001"
+            placeholder="e.g. 87.5"
+            required
+            aria-describedby="speed-help speed-error"
+          >
+          <p id="speed-help" class="help-text">Use a value from 0 up to (but not including) 100.</p>
+          <p id="speed-error" class="error-text" role="alert"></p>
+        </div>
+
+        <div class="field-group">
+          <label for="years">Years traveled on the ship</label>
+          <input
+            id="years"
+            name="years"
+            type="number"
+            inputmode="decimal"
+            min="0"
+            step="0.0001"
+            placeholder="e.g. 12"
+            required
+            aria-describedby="years-help years-error"
+          >
+          <p id="years-help" class="help-text">This is proper time experienced by travelers.</p>
+          <p id="years-error" class="error-text" role="alert"></p>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Calculate</button>
+          <button type="reset" class="secondary">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card results results-panel" aria-labelledby="results-title" aria-live="polite">
+      <h2 id="results-title">Results</h2>
+
+      <div class="result-grid" id="result-grid" hidden>
+        <article class="result-item">
+          <h3>Earth Time Elapsed</h3>
+          <p class="value" id="earth-time">0 years</p>
+        </article>
+
+        <article class="result-item">
+          <h3>Ship Time Elapsed</h3>
+          <p class="value" id="ship-time">0 years</p>
+        </article>
+
+        <article class="result-item">
+          <h3>Difference</h3>
+          <p class="value" id="time-difference">0 years</p>
+        </article>
+
+        <article class="result-item">
+          <h3>Lorentz Factor (γ)</h3>
+          <p class="value" id="gamma-value">1.0000</p>
+        </article>
+      </div>
+
+      <p id="result-placeholder" class="placeholder">
+        Your calculated values will appear here.
+      </p>
+    </section>
+
+    <section class="card chart-panel" aria-labelledby="chart-title">
+      <h2 id="chart-title">Earth Time vs Speed Curve</h2>
+      <p class="chart-intro">
+        This line chart shows how Earth time changes as speed approaches light speed for the ship years value.
+      </p>
+      <figure class="chart-figure">
+        <canvas id="time-chart" aria-describedby="chart-description" role="img">
+          Your browser does not support canvas. The chart compares Earth time against speed.
+        </canvas>
+        <figcaption id="chart-description" class="help-text">
+          Speeds near 100% of light speed create much larger Earth-time values.
+        </figcaption>
+      </figure>
+      <p id="chart-summary" class="chart-summary"></p>
+    </section>
+
+    <section class="card explainer" aria-labelledby="equation-title">
+      <h2 id="equation-title">How It Works</h2>
+      <p>
+        We use the Lorentz factor:
+        <strong>γ = 1 / √(1 − v²/c²)</strong>, where <strong>v</strong> is your speed.
+      </p>
+      <p>
+        If your entered years are ship time, then:
+        <strong>Earth time = Ship time × γ</strong>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built for relativistic trip planning.</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
